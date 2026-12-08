@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db-notas:
+    image: mongo:6.0
+    container_name: mongo-notas
+    restart: always
+    volumes:
+      - datos_notas:/data/db
+    networks:
+      - red-notas
+
+  app-notas:
+    build: .
+    container_name: api-notas
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://db-notas:27017/cloudnotas
+    depends_on:
+      - db-notas
+    networks:
+      - red-notas
+
+volumes:
+  datos_notas:
+
+networks:
+  red-notas:
+    driver: bridge
